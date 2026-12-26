@@ -52,6 +52,13 @@
   }
 }
 
+// Boxes (callouts such as [!info] and [!success]): no icon before the title, because the "i"
+// can be mistaken for a mathematical symbol. The colour and the title tell the boxes apart.
+
+.callout-title > .callout-icon {
+  display: none;
+}
+
 // Tags shown as "#tag"
 
 a.internal.tag-link::before,
