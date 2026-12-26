@@ -1,0 +1,321 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# Settings of the blog. Started from Quartz's "blog" template.
+# Documentation: https://quartz.jzhao.xyz/configuration
+configuration:
+  pageTitle: Marc Lelarge
+  pageTitleSuffix: " · Marc Lelarge"
+  enableSPA: true
+  enablePopovers: true
+  analytics: null
+  locale: en-GB
+  baseUrl: marclelarge.fr
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      header: Source Sans 3
+      body: Source Sans 3
+      code: IBM Plex Mono
+    # Colours taken from Pierre Marion's site: dark grey text, one muted blue for links.
+    colors:
+      lightMode:
+        light: "#ffffff"
+        lightgray: "#e2e2e2"
+        gray: "#8a8a8a"
+        darkgray: "#2e2e2e"
+        dark: "#2e2e2e"
+        secondary: "#1f4e79"
+        tertiary: "#10304f"
+        highlight: rgba(31, 78, 121, 0.08)
+        textHighlight: "#fff23688"
+      darkMode:
+        light: "#161618"
+        lightgray: "#393639"
+        gray: "#7a7a7a"
+        darkgray: "#d4d4d4"
+        dark: "#ebebec"
+        secondary: "#8cb4dc"
+        tertiary: "#b9d3ec"
+        highlight: rgba(140, 180, 220, 0.12)
+        textHighlight: "#b3aa0288"
+  links:
+    markdownLinkResolution: shortest
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+plugins:
+  # Dates come from the `date:` line of each post.
+  - source: "@quartz-community/created-modified-date"
+    enabled: true
+    options:
+      defaultDateType: published
+      priority:
+        - frontmatter
+        - git
+        - filesystem
+    order: 10
+  - source: "@quartz-community/syntax-highlighting"
+    enabled: true
+    options:
+      theme:
+        light: github-light
+        dark: github-dark
+      keepBackground: false
+    order: 20
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    options:
+      enableInHtmlEmbed: false
+      enableCheckbox: true
+    order: 40
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 30
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    order: 50
+    layout:
+      position: right
+      priority: 30
+  - source: "@quartz-community/description"
+    enabled: true
+    order: 70
+  - source: "@quartz-community/latex"
+    enabled: true
+    options:
+      renderEngine: katex
+    order: 80
+  - source: "@quartz-community/citations"
+    enabled: false
+    order: 85
+  - source: "@quartz-community/ox-hugo"
+    enabled: false
+    order: 91
+  - source: "@quartz-community/roam"
+    enabled: false
+    order: 92
+  # Off: it writes font names without quotes, which breaks "Source Sans 3" (a name with a
+  # digit). Quartz's core loads the fonts from `theme.typography` correctly without it.
+  - source: "@quartz-community/quartz-fonts"
+    enabled: false
+  - source: "@quartz-themes/core"
+    enabled: false
+    options:
+      theme: tokyo-night
+      mode: both
+  - source: "@quartz-community/explicit-publish"
+    enabled: false
+  - source: "@quartz-community/unlisted-pages"
+    enabled: true
+    options: {}
+    order: 45
+  - source: "@quartz-community/encrypted-pages"
+    enabled: false
+  - source: "@quartz-community/stacked-pages"
+    enabled: false
+    layout:
+      position: afterBody
+      priority: 50
+      display: all
+  - source: "@quartz-community/alias-redirects"
+    enabled: true
+  - source: "@quartz-community/favicon"
+    enabled: true
+  - source: "@quartz-community/og-image"
+    enabled: true
+  # Off: the site is deployed by a GitHub Actions workflow, for which GitHub ignores CNAME
+  # files. The custom domain (marclelarge.fr) is set in the repository's Pages settings.
+  - source: "@quartz-community/cname"
+    enabled: false
+  - source: "@quartz-community/canvas-page"
+    enabled: true
+  - source: "@quartz-community/content-page"
+    enabled: true
+  # Section page: /blog/ lists the posts, newest first, under the text of content/blog/index.md.
+  - source: "@quartz-community/folder-page"
+    enabled: true
+    options:
+      showFolderCount: false
+  - source: "@quartz-community/tag-page"
+    enabled: true
+  - source: "@quartz-community/explorer"
+    enabled: false
+  # Graph view: turned off on 2026-12-03. To bring it back, set `enabled: true`
+  # (the options below are the ones that were in use).
+  - source: "@quartz-community/graph"
+    enabled: false
+    options:
+      localGraph:
+        depth: 2
+        showTags: true
+        opacityScale: 3.5
+      globalGraph:
+        showTags: true
+        opacityScale: 2.5
+    layout:
+      position: right
+      priority: 10
+  - source: "@quartz-community/search"
+    enabled: true
+    layout:
+      position: left
+      priority: 20
+      group: toolbar
+      groupOptions:
+        grow: true
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout:
+      position: right
+      priority: 50
+      condition: has-backlinks
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 10
+  # Date and reading time under the title (not on the home page).
+  - source: "@quartz-community/content-meta"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 20
+      condition: not-index
+  - source: "@quartz-community/tag-list"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 30
+      condition: has-tags
+  - source: "@quartz-community/page-title"
+    enabled: true
+    layout:
+      position: left
+      priority: 10
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout:
+      position: left
+      priority: 30
+      group: toolbar
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+    layout:
+      position: left
+      priority: 35
+      group: toolbar
+  - source: "@quartz-community/breadcrumbs"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 5
+      condition: not-index
+  # Comments with Giscus (GitHub Discussions of the blog's repository).
+  # Off until Giscus is configured: once the repository exists, replace the two TODO values with
+  # the IDs given by https://giscus.app, then set `enabled: true`.
+  # Add `comments: false` to a page's front matter to hide comments there.
+  - source: "@quartz-community/comments"
+    enabled: false
+    options:
+      provider: giscus
+      options:
+        repo: mlelarge/blog
+        repoId: "TODO:repo-id"
+        category: Announcements
+        categoryId: "TODO:category-id"
+        mapping: pathname
+        strict: true
+        reactionsEnabled: true
+        inputPosition: bottom
+        lightTheme: light
+        darkTheme: dark
+        lang: en
+    layout:
+      position: afterBody
+      priority: 10
+  # Footer links. A link starting with "/" is an address on this site. If `baseUrl` ever
+  # includes a path (say example.org/blog), quartz.ts prefixes such links with it, except
+  # in the local preview, which serves the site from the root. With marclelarge.fr there is
+  # no path, so "/index.xml" is used as is.
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      # No email address here: corrections and private feedback go through Admonymous.
+      links:
+        Homepage: https://www.di.ens.fr/~lelarge/
+        Twitter/X: https://x.com/marc_lelarge
+        GitHub: https://github.com/mlelarge/blog
+        RSS: /index.xml
+        Send anonymous feedback: https://www.admonymous.co/marc-lelarge
+    layout:
+      position: footer
+      priority: 50
+  # The list of all posts, newest first, shown on the home page only
+  # (the "home" condition and the filter are defined in quartz.ts).
+  - source: "@quartz-community/recent-notes"
+    enabled: true
+    options:
+      title: All posts
+      limit: 1000
+      linkToMore: false
+      showTags: true
+      hideTagPages: true
+      hideFolderPages: true
+    layout:
+      position: afterBody
+      priority: 5
+      condition: home
+  - source: "@quartz-community/spacer"
+    enabled: true
+    options: {}
+    order: 25
+    layout:
+      position: left
+      priority: 25
+      display: mobile-only
+  - source: "@quartz-community/bases-page"
+    enabled: true
+    options: {}
+    order: 50
+  # Tags are shown by tag-list above, so the properties panel is not needed.
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: ./plugins/updated-date
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: beforeBody
+      priority: 25
+layout:
+  groups:
+    toolbar:
+      priority: 35
+      direction: row
+      gap: 0.5rem
+  byPageType:
+    "404":
+      positions:
+        beforeBody: []
+        left: []
+        right: []
+    content: {}
+    # Section page (/blog/) and tag pages: no comments, no date or reading time.
+    folder:
+      exclude:
+        - comments
+        - content-meta
+      positions:
+        right: []
+    tag:
+      exclude:
+        - comments
+        - content-meta
+      positions:
+        right: []
+    canvas: {}
+    bases: {}

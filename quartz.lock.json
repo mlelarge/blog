@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "plugins": {
+    "updated-date": {
+      "source": "./plugins/updated-date",
+      "resolved": "./plugins/updated-date",
+      "commit": "local"
+    }
+  }
+}

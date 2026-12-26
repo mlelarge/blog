@@ -12,3 +12,9 @@ replit.nix
 .quartz/
 quartz/cli/tui/dist/
 .turbo/
+
+# Private notes on the state of the blog (never published)
+/SESSION-NOTES.md
+
+# Local copy of a book, for personal use only (never published)
+/static-hott/

@@ -1,3 +1,148 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// Reading styles inspired by Pierre Marion's blog: regular-weight text with generous line
+// height, sentence-case headings, links underlined in one muted blue, and the home page's
+// list of posts as "date · title" rows. Colours and fonts are set in quartz.config.yaml.
+
+// Text of the posts
+
+.center article {
+  font-size: 1.0625rem; // 17px
+
+  @media all and ($mobile) {
+    font-size: 1rem;
+  }
+
+  p,
+  li {
+    line-height: 1.65;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+}
+
+.center h1.article-title {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+// Links inside posts: underlined text instead of Quartz's shaded box. Tags, heading anchors
+// and image links keep their own style.
+
+.center article a.external,
+.center article a.internal:not(.tag-link):not([role="anchor"]):not(:has(> img)) {
+  font-weight: 400;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+  text-underline-offset: 0.15em;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+// Tags shown as "#tag"
+
+a.internal.tag-link::before,
+span.tag-link::before {
+  content: "#";
+  opacity: 0.6;
+}
+
+// Lists of posts (home page and tag pages): one row per post,
+// "date · title" with the tags below the title.
+
+@mixin post-row {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--lightgray);
+
+  > .section {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    grid-template-areas:
+      "meta desc"
+      ". tags";
+    column-gap: 1rem;
+    align-items: baseline;
+
+    > .meta {
+      grid-area: meta;
+      margin: 0;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+
+    > .desc {
+      grid-area: desc;
+
+      > h3 {
+        margin: 0;
+        font-size: 1.0625rem;
+        font-weight: 400;
+        line-height: 1.4;
+
+        > a:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    > .tags {
+      display: flex;
+      grid-area: tags;
+      margin: 0.3rem 0 0 0;
+      justify-content: flex-start;
+      font-size: 0.85rem;
+    }
+
+    @media all and ($mobile) {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "meta"
+        "desc"
+        "tags";
+    }
+  }
+}
+
+// Home page: all posts, newest first.
+.recent-notes {
+  > h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0.5rem 0 0.5rem 0;
+  }
+
+  > ul.recent-ul > li.recent-li {
+    @include post-row;
+  }
+}
+
+// Tag pages.
+li.section-li {
+  @include post-row;
+}
+
+// Home page: no "Home" heading on the page (the tab still reads "Home · Marc Lelarge");
+// the site name at the top of the left column serves as its title.
+body[data-slug="index"] h1.article-title {
+  display: none;
+}
+
+// Comments: some space above the Giscus box
+
+.giscus {
+  margin-top: 3rem;
+}
